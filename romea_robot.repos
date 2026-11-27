@@ -1,4 +1,60 @@
 repositories:
-  romea_ros2/tools/romea_ros2:
+  romea_core/romea_common:
+    type: git
+    url: git@forge.inrae.fr:romea_core/romea_common.git
+  romea_core/romea_mobile_base:
+    type: git
+    url: git@forge.inrae.fr:romea_core/romea_mobile_base.git
+
+  romea_ros2/tools/romea_common:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/tools/romea_common.git
+  romea_ros2/tools/romea_cmd_mux:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/tools/romea_cmd_mux.git
+  romea_ros2/tools/romea_simulation:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/simulation/romea_simulation.git
+  romea_ros2/interfaces/teleoperation/romea_joy:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/teleoperation/romea_joy.git
+  romea_ros2/interfaces/vehicles/romea_mobile_base:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/vehicles/romea_mobile_base.git
+
+  romea_ros2/tools/romea_robot:
     type: git
     url: git@forge.inrae.fr:romea_ros2/tools/romea_robot.git
+
+  romea_core/romea_lidar:
+    type: git
+    url: git@forge.inrae.fr:romea_core/romea_lidar.git
+
+  romea_ros2/interfaces/sensors/romea_lidar:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/sensors/romea_lidar.git
+
+  romea_core/romea_imu:
+    type: git
+    url: git@forge.inrae.fr:romea_core/romea_imu.git
+
+  romea_ros2/interfaces/sensors/romea_imu:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/sensors/romea_imu.git
+
+  romea_core/romea_gps:
+    type: git
+    url: git@forge.inrae.fr:romea_core/romea_gps.git
+
+  romea_ros2/interfaces/sensors/romea_gps:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/sensors/romea_gps.git
+
+  third_party/serial:
+    type: git
+    url: https://github.com/Romea-Third-Party/serial-ros2.git
+    version: romea
+
+  romea_ros2/interfaces/manipulators/romea_arm:
+    type: git
+    url: git@forge.inrae.fr:romea_ros2/interfaces/manipulators/romea_arm.git

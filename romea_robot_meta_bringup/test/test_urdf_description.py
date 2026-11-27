@@ -21,22 +21,22 @@ from ament_index_python import get_package_prefix
 import pytest
 
 
-@pytest.fixture(scope="module")
-def urdf():
+@pytest.fixture(scope="module", params=["live", "simulation_gazebo"])
+def urdf(request):
 
     exe = (
-        get_package_prefix("romea_lidar_meta_bringup")
-        + "/lib/romea_lidar_meta_bringup/generate_urdf_description.py"
+        get_package_prefix("romea_robot_meta_bringup")
+        + "/lib/romea_robot_meta_bringup/generate_urdf_description.py"
     )
 
-    meta_description_file_path = os.path.join(os.getcwd(), "test_lidar_meta_bringup.yaml")
+    meta_description_file_path = os.path.join(os.getcwd(), "test_robot_meta_bringup.yaml")
 
     return ET.fromstring(
         subprocess.check_output(
             [
                 exe,
-                "mode:simulation_gazebo_classic",
                 "robot_namespace:robot",
+                "mode:" + request.param,
                 "meta_description_file_path:" + meta_description_file_path,
             ],
             encoding="utf-8",
@@ -44,30 +44,47 @@ def urdf():
     )
 
 
-def test_lidar_name(urdf):
-    assert urdf.find("link").get("name") == "robot_lidar_link"
+def test_robot_tag(urdf):
+    assert urdf.tag == "robot"
 
 
-def test_lidar_position(urdf):
-    print("xyz", urdf.find("joint/origin").get("xyz"))
-    assert urdf.find("joint/origin").get("xyz") == "1.0 2.0 3.0"
+def test_unique_link_names(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert len(names) == len(set(names))
 
 
-def test_lidar_orientation(urdf):
-    print("orientation", urdf.find("joint/origin").get("rpy"))
-    assert (
-        urdf.find("joint/origin").get("rpy")
-        == "0.06981317007977318 0.08726646259971647 0.10471975511965977"
-    )
+def test_base_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert any(name.startswith("robot_base_") for name in names)
 
 
-def test_lidar_parent_link(urdf):
-    assert urdf.find("joint/parent").get("link") == "robot_base_link"
+def test_lidar_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert any(name.startswith("robot_lidar_") for name in names)
 
 
-def test_lidar_rate(urdf):
-    assert urdf.find("gazebo/sensor/update_rate").text == "50"
+def test_gps_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert any(name.startswith("robot_gps_") for name in names)
 
 
-def test_plugin_namespace(urdf):
-    assert urdf.find("gazebo/sensor/plugin/ros/namespace").text == "/robot/ns/lidar"
+def test_imu_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert any(name.startswith("robot_imu_") for name in names)
+
+
+def test_arm_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    assert any(name.startswith("robot_arm_") for name in names)
+
+
+def test_joint_parent_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    for joint in urdf.findall("joint"):
+        assert joint.find("parent").get("link") in names
+
+
+def test_joint_child_links(urdf):
+    names = [link.get("name") for link in urdf.findall("link")]
+    for joint in urdf.findall("joint"):
+        assert joint.find("child").get("link") in names

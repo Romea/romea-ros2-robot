@@ -18,7 +18,14 @@
 
   <exec_depend>python3-ruamel.yaml</exec_depend>
   <exec_depend>romea_common_meta_bringup</exec_depend>
+  <exec_depend>romea_mobile_base_meta_bringup</exec_depend>
+  <exec_depend>romea_joystick_meta_bringup</exec_depend>
   <exec_depend>romea_simulation_meta_bringup</exec_depend>
+
+  <test_depend>romea_lidar_meta_bringup</test_depend>
+  <test_depend>romea_gps_meta_bringup</test_depend>
+  <test_depend>romea_imu_meta_bringup</test_depend>
+  <test_depend>romea_arm_meta_bringup</test_depend>
 
   <test_depend>ament_cmake_pytest</test_depend>
   <test_depend>ament_lint_auto</test_depend>

@@ -17,8 +17,9 @@ from launch.actions import GroupAction, OpaqueFunction
 from launch_ros.actions import Node, PushRosNamespace, SetParameter
 
 import romea_common_meta_bringup.ros_launch as common
-import romea_robot_meta_bringup.ros_launch as robot
 from romea_robot_meta_bringup.meta_description import generate_xml_urdf_description_str
+import romea_robot_meta_bringup.ros_launch as robot
+
 
 def launch_setup(context, *args, **kwargs):
 

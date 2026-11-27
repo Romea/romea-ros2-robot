@@ -1,0 +1,16 @@
+# Run from this directory: component paths are relative to the working directory.
+base:
+  meta_description: test_mobile_base_meta_bringup.yaml
+
+joystick:
+  meta_description: test_joystick_meta_bringup.yaml
+
+devices:
+  - type: lidar
+    meta_description: test_lidar_meta_bringup.yaml
+  - type: gps
+    meta_description: test_gps_meta_bringup.yaml
+  - type: imu
+    meta_description: test_imu_meta_bringup.yaml
+  - type: arm
+    meta_description: test_arm_meta_bringup.yaml

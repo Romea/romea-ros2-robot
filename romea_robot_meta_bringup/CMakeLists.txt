@@ -30,9 +30,19 @@ if(BUILD_TESTING)
   list(APPEND AMENT_LINT_AUTO_EXCLUDE ament_cmake_copyright)
   ament_lint_auto_find_test_dependencies()
 
-  # configure_file(test/test_lidar_meta_bringup.yaml test_lidar_meta_bringup.yaml)
-  # ament_add_pytest_test(test_lidar_meta_bringup test/test_lidar_meta_bringup.py)
-  # ament_add_pytest_test(test_urdf_description test/test_urdf_description.py)
+  foreach(component robot mobile_base joystick lidar gps imu arm)
+    configure_file(
+      test/robot/test_${component}_meta_bringup.yaml
+      robot/test_${component}_meta_bringup.yaml
+      COPYONLY
+    )
+  endforeach()
+
+  foreach(generator configuration_file launch_file urdf_description)
+    ament_add_pytest_test(test_${generator} test/test_${generator}.py
+      WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/robot"
+    )
+  endforeach()
 endif()
 
 ament_package()
